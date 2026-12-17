@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شهر ریاضی‌ساز | پایه سوم</title>
+<style>
+:root{--ink:#49372d;--muted:#806c5c;--cream:#fffaf2;--paper:#fff;--pink:#f3dce2;--green:#dceee2;--gold:#f4e5bd;--purple:#e8def2;--line:#eadaca;--accent:#ad7450}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#f7e8df,#f7f0df 48%,#e9f2e7);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:18px}
+header{background:var(--cream);border:2px solid var(--line);border-radius:24px;padding:24px;text-align:center;box-shadow:0 8px 25px #70563b14}
+h1{margin:8px 0;color:#9d6747;font-size:clamp(24px,4vw,38px)}
+.subtitle{color:var(--muted);line-height:1.9}
+.badge{display:inline-block;background:var(--pink);padding:8px 14px;border-radius:999px;font-size:14px}
+main{margin-top:18px}
+.intro{background:#fff9;border-radius:18px;padding:16px;line-height:2;border:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.tab{flex:1;min-width:150px;border:2px solid transparent;border-radius:16px;padding:13px;background:#fff;cursor:pointer;font-weight:bold;color:var(--ink);font-size:16px}
+.tab.active{border-color:var(--accent);box-shadow:0 4px 15px #70563b15}
+.tab:nth-child(1){background:var(--green)}.tab:nth-child(2){background:var(--gold)}.tab:nth-child(3){background:var(--purple)}
+.station{display:none;background:white;border-radius:24px;padding:20px;border:1px solid var(--line);box-shadow:0 8px 25px #70563b10}
+.station.active{display:block}
+.station h2{margin-top:0}
+.goal{background:#f8f3ec;padding:12px 15px;border-radius:14px;line-height:1.9}
+.tools{font-size:14px;color:var(--muted);line-height:2}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0}
+.mission{border:1px solid var(--line);border-radius:18px;padding:15px;background:var(--cream);display:flex;flex-direction:column;gap:9px}
+.mission h3{margin:0;font-size:17px}
+.mission p{line-height:1.9;margin:0}
+.answer{background:#fff;border:1px dashed #b9a18c;padding:10px;border-radius:12px;display:none;line-height:1.8}
+button{font-family:inherit}
+.smallbtn,.primary,.secondary{border:0;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:bold}
+.smallbtn{background:#ead7c7;color:#543b2d}
+.primary{background:#a66d4a;color:white}
+.secondary{background:#e5eee4;color:#42654d}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.status{background:#edf5ee;border-radius:15px;padding:13px;margin:14px 0;line-height:2}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+#progress{height:12px;background:#eee2d7;border-radius:99px;overflow:hidden}
+#bar{height:100%;width:0;background:#9dba91;transition:width .3s}
+.timer{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#fff5e9;border-radius:16px;padding:12px;margin-top:12px}
+#time{font-size:24px;font-weight:bold;color:#9d6747;min-width:90px;text-align:center}
+input[type=number]{width:65px;padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit}
+@media(max-width:600px){.wrap{padding:10px}.station{padding:14px}.tabs{display:grid}.tab{min-width:0}}
+
+.manip{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+.manip h3{margin:0 0 10px;color:var(--muted)}
+.visual{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;min-height:52px;padding:10px;background:#fcf7f1;border-radius:14px;margin:8px 0}
+.straw{width:12px;height:62px;border-radius:6px;background:linear-gradient(90deg,#d2a66d,#f1d4a4);border:1px solid #b88d58;display:inline-block}
+.straw.green{background:linear-gradient(90deg,#75a98b,#b4d6c2);border-color:#54836a}
+.straw.pink{background:linear-gradient(90deg,#d68fa4,#f2c6d2);border-color:#b8758a}
+.bundle{border:2px dashed #8e7157;border-radius:12px;padding:8px;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.cube{width:35px;height:35px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;box-shadow:inset 0 -3px 0 #0002,0 2px 3px #0001}
+.cube.thousand{background:#9a7358}.cube.hundred{background:#c28d60}.cube.ten{background:#78a58b}.cube.one{background:#b78bb7}
+.placeval{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-width:430px;width:100%;direction:rtl}
+.placeval div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;background:#fff}
+.placeval b{display:block;font-size:19px;color:var(--accent)}
+.placeval small{color:var(--muted)}
+.rods{display:flex;gap:5px;align-items:flex-end;justify-content:center;flex-wrap:wrap}
+.rod{height:78px;min-width:20px;border-radius:5px 5px 2px 2px;border:1px solid #7d6b58;display:flex;align-items:center;justify-content:center;font-size:12px;color:#49372d;padding:3px}
+.fractionrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.circle{width:110px;height:110px;border-radius:50%;border:3px solid #8f7866;display:grid;overflow:hidden;background:#fff}
+.circle.two{grid-template-columns:1fr 1fr}
+.circle.four{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.circle span{border:1px solid #a88b75;display:flex;align-items:center;justify-content:center;background:#fff}
+.circle .shade{background:#e8c6d6}
+.strip{display:flex;width:100%;max-width:300px;height:38px;border:2px solid #987c66;border-radius:8px;overflow:hidden}
+.strip span{flex:1;border-left:1px solid #987c66;display:flex;align-items:center;justify-content:center;background:#fff}
+.strip .shade{background:#e8c6d6}
+.tool-note{font-size:13px;color:var(--muted);line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <span class="badge">بازی دست‌ورزی و یادگیری گروهی</span>
+ <h1>شهر ریاضی‌ساز</h1>
+ <div class="subtitle">طراح : یگانه طالبی<br>اداره تکنولوژی گروه‌های آموزشی و بررسی محتوا</div>
+</header>
+<main>
+<div class="intro">
+<b>داستان بازی:</b> شهر ریاضی هنوز کامل نشده! خیابان شمارش، کارخانه عددسازی و کافه کسرها به کمک مهندسان کوچک نیاز دارند. گروه‌ها مأموریت‌ها را با ابزار واقعی انجام می‌دهند، نتیجه را بررسی می‌کنند و نشان هر ایستگاه را می‌گیرند.<br>
+<b>قانون:</b> اول با ابزار بساز یا انجام بده، بعد پاسخ را ثبت و بررسی کن.
+</div>
+<div class="timer">
+ <label>زمان ایستگاه (دقیقه): <input id="mins" type="number" min="1" value="12"></label>
+ <span id="time">۱۲:۰۰</span>
+ <button class="primary" onclick="startTimer()">شروع</button>
+ <button class="secondary" onclick="pauseTimer()">توقف</button>
+ <button class="smallbtn" onclick="resetTimer()">بازنشانی</button>
+</div>
+<div class="tabs">
+<button class="tab active" onclick="showStation(0)">۱. خیابان شمارش</button>
+<button class="tab" onclick="showStation(1)">۲. کارخانه عددسازی</button>
+<button class="tab" onclick="showStation(2)">۳. کافه کسرها</button>
+</div>
+
+<section class="station active" id="s0">
+<h2 style="color:#52836a">ایستگاه اول: خیابان شمارش</h2>
+<div class="goal"><b>هدف:</b> شمارش چندتاچندتا با تشکیل دسته‌های برابر و مشاهده الگوی عددی.</div>
+<div class="tools"><b>ابزار:</b> نی، کش یا نخ، چوب‌خط و کارت مسیر شمارش.</div>
+<div class="manip"><h3>ابزار مجازیِ راهنما: دسته‌سازی با نی</h3>
+<div class="visual" id="strawdemo"><span class="bundle"><i class="straw"></i><i class="straw"></i><i class="straw"></i><i class="straw"></i><i class="straw"></i></span><span class="bundle"><i class="straw green"></i><i class="straw green"></i><i class="straw green"></i><i class="straw green"></i><i class="straw green"></i></span><span class="bundle"><i class="straw pink"></i><i class="straw pink"></i><i class="straw pink"></i><i class="straw pink"></i><i class="straw pink"></i></span></div>
+<div class="controls"><button class="smallbtn" onclick="addBundle()">افزودن یک دسته ۵تایی</button><button class="smallbtn" onclick="clearBundles()">پاک کردن دسته‌ها</button></div><div id="bundlecount" class="tool-note">۳ دسته نمایشی؛ می‌توان دسته‌ها را با نی واقعی بازسازی کرد.</div>
+<p class="tool-note">نمایش روی صفحه فقط الگویی برای شروع است؛ دانش‌آموزان دسته‌ها را با نی واقعی می‌سازند و جابه‌جا می‌کنند.</p></div>
+<div class="cards">
+<div class="mission"><h3>مأموریت ۱ · دسته‌های پنج‌تایی</h3><p>با نی‌ها ۵ دسته پنج‌تایی بساز. از دسته اول تا پنجم چندتاچندتا بشمار و مسیر عددی را بنویس.</p><button class="smallbtn" onclick="toggle(this)">راهنمای معلم / پاسخ</button><div class="answer">۵، ۱۰، ۱۵، ۲۰، ۲۵. دانش‌آموز باید دسته‌های برابر را عملاً بسازد.</div></div>
+<div class="mission"><h3>مأموریت ۲ · دسته‌های سه‌تایی</h3><p>۶ دسته سه‌تایی بساز. تعداد کل نی‌ها را با شمارش سه‌تا سه‌تا پیدا کن.</p><button class="smallbtn" onclick="toggle(this)">راهنمای معلم / پاسخ</button><div class="answer">۳، ۶، ۹، ۱۲، ۱۵، ۱۸؛ در مجموع ۱۸ نی.</div></div>
+<div class="mission"><h3>مأموریت ۳ · مسیر ناقص</h3><p>با دسته‌های چهار‌تایی مسیر را کامل کن:<br><b>۴ ـ ۸ ـ ؟ ـ ۱۶ ـ ؟ ـ ۲۴</b></p><button class="smallbtn" onclick="toggle(this)">راهنمای معلم / پاسخ</button><div class="answer">۱۲ و ۲۰. دانش‌آموز با ساختن دسته‌های چهارتایی بررسی کند.</div></div>
+<div class="mission"><h3>مأموریت ۴ · شمارش اشتباه</h3><p>اشتباه مسیر را پیدا کن:<br><b>۳ ـ ۶ ـ ۹ ـ ۱۳ ـ ۱۵</b></p><button class="smallbtn" onclick="toggle(this)">راهنمای معلم / پاسخ</button><div class="answer">عدد ۱۳ اشتباه است؛ مسیر صحیح: ۳، ۶، ۹، ۱۲، ۱۵.</div></div>
+</div>
+<div class="status"><b>پس از انجام:</b> گروه یک مسیر شمارش کامل روی کاغذ ثبت می‌کند و یک عضو، روش ساخت دسته‌ها را توضیح می‌دهد.</div>
+<button class="primary" onclick="complete(0)">ثبت تکمیل ایستگاه</button>
+</section>
+
+<section class="station" id="s1">
+<h2 style="color:#a46c42">ایستگاه دوم: کارخانه عددسازی</h2>
+<div class="goal"><b>هدف:</b> ساخت عددهای چهاررقمی، شناخت ارزش مکانی و انجام جمع و تفریق با مدل عینی.</div>
+<div class="tools"><b>ابزار:</b> مکعب یا بلوک ارزش مکانی، کوئیزنر، جدول هزارگان/صدگان/دهگان/یکان و طلق.</div>
+<div class="manip"><h3>ابزار مجازیِ راهنما: جدول ارزش مکانی</h3>
+<div class="visual"><div class="placeval" id="pv"><div><small>هزارگان</small><b>۳</b></div><div><small>صدگان</small><b>۲</b></div><div><small>دهگان</small><b>۴</b></div><div><small>یکان</small><b>۶</b></div></div></div>
+<div class="controls"><button class="smallbtn" onclick="buildPlace(3246)">ساخت ۳۲۴۶</button><button class="smallbtn" onclick="buildPlace(5072)">ساخت ۵۰۷۲</button><button class="smallbtn" onclick="buildPlace(1863)">ساخت ۱۸۶۳</button></div>
+<div class="visual"><div class="rods" id="rodDemo"><div class="rod" style="height:75px;background:#e7c7a8">۳۰۰۰</div><div class="rod" style="height:50px;background:#f1d8bd">۲۰۰</div><div class="rod" style="height:35px;background:#c9e1d1">۴۰</div><div class="rod" style="height:22px;background:#e5d4eb">۶</div></div></div>
+<p class="tool-note">پس از دیدن عدد روی نمایشگر، دانش‌آموز آن را با مکعب‌ها/کوئیزنر روی جدول طلقی یا کاغذی بازسازی می‌کند. این تصویر جای ابزار واقعی را نمی‌گیرد.</p></div>
+<div class="cards">
+<div class="mission"><h3>مأموریت ۱ · ساختمان عدد</h3><p>عدد <b>۴۲۶۳</b> را با ابزار بساز و ارزش مکانی رقم‌ها را توضیح بده.</p><button class="smallbtn" onclick="toggle(this)">راهنمای معلم / پاسخ</button><div class="answer">۴ هزارگان، ۲ صدگان، ۶ دهگان و ۳ یکان؛ شکل گسترده: ۴۰۰۰+۲۰۰+۶۰+۳.</div></div>
+<div class="mission"><h3>مأموریت ۲ · بازسازی عدد</h3><p>۵ هزارگان، ۳ صدگان، ۲ دهگان و ۷ یکان را بساز. عدد را بنویس.</p><button class="smallbtn" onclick="toggle(this)">راهنمای معلم / پاسخ</button><div class="answer">۵۳۲۷</div></div>
+<div class="mission"><h3>مأموریت ۳ · ماشین جمع</h3><p>با ابزار، <b>۲۳۴۵ + ۱۳۲۴</b> را نمایش بده و پاسخ را ثبت کن.</p><button class="smallbtn" onclick="toggle(this)">راهنمای معلم / پاسخ</button><div class="answer">۳۶۶۹. نمایش جمع در جدول ارزش مکانی و با بلوک‌ها انجام شود.</div></div>
+<div class="mission"><h3>مأموریت ۴ · ماشین تفریق</h3><p>عدد ۳۵۲۶ را بساز و ۱۲۴۳ واحد از آن کم کن. باقی‌مانده را نمایش بده.</p><button class="smallbtn" onclick="toggle(this)">راهنمای معلم / پاسخ</button><div class="answer">۲۲۸۳</div></div>
+<div class="mission"><h3>مأموریت ۵ · تعمیر کارخانه</h3><p>عدد ۴۲۱۵ به شکل ۴ هزارگان، ۲ صدگان، ۵ دهگان و ۱ یکان ساخته شده. آن را اصلاح کن.</p><button class="smallbtn" onclick="toggle(this)">راهنمای معلم / پاسخ</button><div class="answer">۴ هزارگان، ۲ صدگان، ۱ دهگان و ۵ یکان. عدد ۴۲۱۵.</div></div>
+</div>
+<div class="status"><b>پس از انجام:</b> گروه عدد یا عملیات را با ابزار نمایش می‌دهد و ثبت‌کننده شکل گسترده یا پاسخ را روی برگه می‌نویسد.</div>
+<button class="primary" onclick="complete(1)">ثبت تکمیل ایستگاه</button>
+</section>
+
+<section class="station" id="s2">
+<h2 style="color:#92709f">ایستگاه سوم: کافه کسرها</h2>
+<div class="goal"><b>هدف:</b> تقسیم یک کل به قسمت‌های مساوی، نمایش کسر و مقایسه کسرهای ساده با قطعات عینی.</div>
+<div class="tools"><b>ابزار:</b> دایره و نوار کاغذی، قطعات کسر، طلق و مداد رنگی.</div>
+<div class="manip"><h3>ابزار مجازیِ راهنما: مدل کسر</h3>
+<div class="fractionrow"><div class="circle two"><span class="shade">۱/۲</span><span></span></div><div class="circle four"><span class="shade">۱/۴</span><span></span><span></span><span></span></div><div class="circle four"><span class="shade">۳/۴</span><span class="shade"></span><span class="shade"></span><span></span></div></div>
+<div class="visual"><div class="strip"><span class="shade">۱/۲</span><span></span></div><div class="strip"><span class="shade">۱/۴</span><span></span><span></span><span></span></div></div>
+<p class="tool-note">مدل‌ها را با دایره یا نوار کاغذی واقعی بسازید؛ قطعات باید هم‌اندازه باشند. برای مقایسه، کل‌ها را هم‌اندازه انتخاب کنید.</p></div>
+<div class="cards">
+<div class="mission"><h3>مأموریت ۱ · پیتزای دونفره</h3><p>دایره را به دو قسمت مساوی تقسیم کن. یک قسمت را جدا کن و کسر قسمت باقی‌مانده را بگو.</p><button class="smallbtn" onclick="toggle(this)">راهنمای معلم / پاسخ</button><div class="answer">یک دوم (۱/۲)، اگر یک قسمت باقی مانده باشد.</div></div>
+<div class="mission"><h3>مأموریت ۲ · کیک چهارقسمتی</h3><p>دایره را به چهار قسمت مساوی تقسیم کن و سه قسمت را جدا کن. کسر را نمایش بده.</p><button class="smallbtn" onclick="toggle(this)">راهنمای معلم / پاسخ</button><div class="answer">۳/۴</div></div>
+<div class="mission"><h3>مأموریت ۳ · سفارش ویژه</h3><p>با نوار کاغذی یک دوم و یک چهارم بساز. با کنار هم قرار دادن قطعات بگو کدام بزرگ‌تر است.</p><button class="smallbtn" onclick="toggle(this)">راهنمای معلم / پاسخ</button><div class="answer">یک دوم از یک چهارم بزرگ‌تر است؛ در صورت هم‌اندازه بودن کل‌ها، ۱/۲ = ۲/۴.</div></div>
+<div class="mission"><h3>مأموریت ۴ · سینی اشتباه</h3><p>نوار به چهار قسمت نابرابر تقسیم شده. آیا می‌تواند نمایش درست چهارم باشد؟ نوار جدید بساز.</p><button class="smallbtn" onclick="toggle(this)">راهنمای معلم / پاسخ</button><div class="answer">خیر؛ قسمت‌ها باید هم‌اندازه باشند. دانش‌آموز نوار را به چهار قسمت مساوی تقسیم کند.</div></div>
+<div class="mission"><h3>مأموریت ۵ · سفارش گروه مقابل</h3><p>یک کسر با قطعات بساز، اما نام آن را نگو. گروه دیگر کسر را از روی نمایش تو تشخیص دهد.</p><button class="smallbtn" onclick="toggle(this)">راهنمای معلم / پاسخ</button><div class="answer">ارزشیابی بر اساس نمایش صحیح کل، قسمت‌های مساوی و تشخیص صورت کسر انجام شود.</div></div>
+</div>
+<div class="status"><b>پس از انجام:</b> گروه یک کسر را با قطعات نشان می‌دهد و توضیح می‌دهد کل به چند قسمت مساوی تقسیم شده و چند قسمت انتخاب شده است.</div>
+<button class="primary" onclick="complete(2)">ثبت تکمیل ایستگاه</button>
+</section>
+
+<div class="status">
+<b>پیشرفت شهر:</b>
+<div id="progress" style="margin:10px 0"><div id="bar"></div></div>
+<div id="score">۰ از ۳ ایستگاه تکمیل شده</div>
+<div id="celebrate" style="font-weight:bold;color:#557b58;margin-top:8px"></div>
+<button class="smallbtn" onclick="resetProgress()">شروع مجدد بازی</button>
+</div>
+</main>
+<footer>شهر ریاضی‌ساز · فعالیت دست‌ورزی ریاضی پایه سوم · قابل اجرا به صورت آفلاین</footer>
+</div>
+<script>
+let done=[false,false,false],seconds=720,tick=null;
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function showStation(i){document.querySelectorAll('.station').forEach((s,j)=>s.classList.toggle('active',j===i));document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',j===i))}
+function toggle(btn){let a=btn.nextElementSibling;a.style.display=a.style.display==='block'?'none':'block';btn.textContent=a.style.display==='block'?'بستن راهنما':'راهنمای معلم / پاسخ'}
+function complete(i){done[i]=true;update();if(i<2)showStation(i+1)}
+function update(){let n=done.filter(Boolean).length;document.getElementById('bar').style.width=(n/3*100)+'%';document.getElementById('score').textContent=fa(n)+' از ۳ ایستگاه تکمیل شده';document.getElementById('celebrate').textContent=n===3?'آفرین! شهر ریاضی با تلاش گروه شما کامل شد.':'هر مأموریت، یک قدم تا تکمیل شهر!'}
+function resetProgress(){done=[false,false,false];update();showStation(0)}
+
+function addBundle(){let d=document.getElementById('strawdemo');let b=document.createElement('span');b.className='bundle';for(let i=0;i<5;i++){let x=document.createElement('i');x.className='straw';b.appendChild(x)}d.appendChild(b);document.getElementById('bundlecount').textContent=fa(d.querySelectorAll('.bundle').length)+' دسته پنج‌تایی نمایش داده می‌شود.'}
+function clearBundles(){let d=document.getElementById('strawdemo');d.innerHTML='';document.getElementById('bundlecount').textContent='دسته‌ها پاک شدند؛ اکنون دسته‌های نی واقعی را بسازید.'}
+function buildPlace(n){let digs=String(n).padStart(4,'0').split('');let names=['هزارگان','صدگان','دهگان','یکان'];document.getElementById('pv').innerHTML=digs.map((d,i)=>'<div><small>'+names[i]+'</small><b>'+fa(d)+'</b></div>').join('');let colors=['#e7c7a8','#f1d8bd','#c9e1d1','#e5d4eb'];let heights=[75,55,38,24];document.getElementById('rodDemo').innerHTML=digs.map((d,i)=>'<div class="rod" style="height:'+heights[i]+'px;background:'+colors[i]+'">'+fa(d*([1000,100,10,1][i]))+'</div>').join('')}
+function renderTime(){document.getElementById('time').textContent=fa(Math.floor(seconds/60))+':'+fa(String(seconds%60).padStart(2,'0'))}
+function startTimer(){if(tick)return;seconds=Math.max(60,parseInt(document.getElementById('mins').value||12)*60);renderTime();tick=setInterval(()=>{if(seconds>0){seconds--;renderTime()}else{pauseTimer();document.getElementById('time').textContent='پایان';}},1000)}
+function pauseTimer(){if(tick){clearInterval(tick);tick=null}}
+function resetTimer(){pauseTimer();seconds=Math.max(60,parseInt(document.getElementById('mins').value||12)*60);renderTime()}
+renderTime();update();
+</script>
+</body>
+</html>
